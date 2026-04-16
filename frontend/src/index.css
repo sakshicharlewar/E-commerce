@@ -1,0 +1,403 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Colors */
+  --primary: #000000;
+  --primary-light: #1a1a1a;
+  --accent: #3a86ff;
+  --accent-secondary: #8338ec;
+  --background: #ffffff;
+  --surface: #f8f9fa;
+  --text: #121212;
+  --text-secondary: #6c757d;
+  --error: #e63946;
+  --success: #2a9d8f;
+
+  /* Amazon Colors */
+  --amazon-dark: #131921;
+  --amazon-light: #232f3e;
+  --amazon-orange: #febd69;
+  --amazon-orange-hover: #f3a847;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+
+  /* Typography */
+  --font-main: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Transitions */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  --primary: #ffffff;
+  --primary-light: #f0f0f0;
+  --background: #050505;
+  --surface: #121212;
+  --text: #ffffff;
+  --text-secondary: #a0a0a0;
+  --glass-bg: rgba(18, 18, 18, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition);
+}
+
+/* Glassmorphism Utility */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Animation Utilities */
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.premium-gradient {
+  background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Layout Classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text);
+}
+
+/* Amazon Nav Styles */
+.nav-belt {
+  background-color: var(--amazon-dark);
+  color: white;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-main {
+  background-color: var(--amazon-light);
+  color: white;
+  padding: 5px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.nav-search-bar {
+  display: flex;
+  flex: 1;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nav-search-dropdown {
+  background: #f3f3f3;
+  color: #555;
+  padding: 0 10px;
+  border: none;
+  font-size: 12px;
+  border-right: 1px solid #ccc;
+}
+
+.nav-search-input {
+  flex: 1;
+  border: none;
+  padding: 0 10px;
+  outline: none;
+}
+
+.nav-search-submit {
+  background: var(--amazon-orange);
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.nav-search-submit:hover {
+  background: var(--amazon-orange-hover);
+}
+
+.nav-link-amazon {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.nav-link-amazon:hover {
+  border: 1px solid white;
+}
+
+.nav-line-1 {
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.nav-line-2 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+/* Amazon Home Styles */
+.home {
+  background-color: #e3e6e6;
+  padding-bottom: 50px;
+}
+
+.home-banner {
+  width: 100%;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+  margin-bottom: -150px;
+  z-index: -1;
+}
+
+.home-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-left: 5px;
+  margin-right: 5px;
+  z-index: 1;
+}
+
+.amazon-card {
+  display: flex;
+  flex-direction: column;
+  background-color: white;
+  z-index: 1;
+  padding: 20px;
+  margin: 10px;
+  flex: 1 1 250px;
+  max-width: 350px;
+}
+
+.amazon-card h2 {
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.amazon-card img {
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 15px;
+  height: 200px;
+}
+
+.amazon-card a {
+  font-size: 13px;
+  color: #007185;
+  text-decoration: none;
+}
+
+.amazon-card a:hover {
+  color: #c7511f;
+  text-decoration: underline;
+}
+
+/* Amazon Product Detail Styles */
+.detail-container {
+  display: flex;
+  padding: 20px;
+  background-color: white;
+  gap: 30px;
+}
+
+.price-symbol {
+  font-size: 13px;
+  position: relative;
+  top: -0.5em;
+}
+
+.price-whole {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.buy-box {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  width: 250px;
+  flex-shrink: 0;
+}
+
+.amazon-btn-yellow {
+  background: #ffd814;
+  border-color: #fcd200;
+  border-radius: 20px;
+  padding: 8px;
+  box-shadow: 0 2px 5px 0 rgba(213,217,217,.5);
+}
+
+.amazon-btn-yellow:hover {
+  background: #f7ca00;
+}
+
+.amazon-btn-orange {
+  background: #ffa41c;
+  border-color: #ff8f00;
+  border-radius: 20px;
+  padding: 8px;
+}
+
+.amazon-btn-orange:hover {
+  background: #fa8900;
+}
+
+/* Amazon Cart Styles */
+.cart-container {
+  background-color: #eaeded;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.cart-left {
+  background-color: white;
+  padding: 20px;
+  flex: 1;
+}
+
+.cart-right {
+  background-color: white;
+  padding: 20px;
+  width: 300px;
+  height: fit-content;
+}
+
+.cart-item {
+  display: flex;
+  padding: 20px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-item-image {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  margin-right: 20px;
+}
+
+.cart-item-info h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+.cart-item-price {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+  flex-grow: 1;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #007185;
+}
+
+.cart-item-actions span {
+  cursor: pointer;
+}
+
+.cart-item-actions span:hover {
+  text-decoration: underline;
+}
